@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tempconv-frontend
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: tempconv-frontend
+  template:
+    metadata:
+      labels:
+        app: tempconv-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: us-central1-docker.pkg.dev/temp-conv-488909/tempconv/frontend:2.0
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"

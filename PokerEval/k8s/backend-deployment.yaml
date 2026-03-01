@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pokereval-backend
+  labels:
+    app: pokereval-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pokereval-backend
+  template:
+    metadata:
+      labels:
+        app: pokereval-backend
+    spec:
+      containers:
+        - name: pokereval-backend
+          image: us-central1-docker.pkg.dev/poker-eval-488908/pokereval/backend:1.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5

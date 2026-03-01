@@ -1,0 +1,13 @@
+services:
+  pokereval-backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - pokereval-backend

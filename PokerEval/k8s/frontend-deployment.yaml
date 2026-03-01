@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pokereval-frontend
+  labels:
+    app: pokereval-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pokereval-frontend
+  template:
+    metadata:
+      labels:
+        app: pokereval-frontend
+    spec:
+      containers:
+        - name: pokereval-frontend
+          image: us-central1-docker.pkg.dev/poker-eval-488908/pokereval/frontend:1.0
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"

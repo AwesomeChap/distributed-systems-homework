@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package tempconv;
+
+option go_package = "github.com/awesomechap/TempConv/backend/gen/tempconv";
+
+message TempRequest {
+  double value = 1;
+}
+
+message TempResponse {
+  double input = 1;
+  double output = 2;
+}
+
+service TempConvService {
+  rpc CelsiusToFahrenheit(TempRequest) returns (TempResponse);
+  rpc FahrenheitToCelsius(TempRequest) returns (TempResponse);
+}
